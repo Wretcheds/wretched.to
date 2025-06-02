@@ -1,4 +1,4 @@
-import { g as getContext, e as escape_html, c as pop, p as push } from "../../chunks/index.js";
+import { g as getContext, e as escape_html, c as pop, p as push } from "../../chunks/index2.js";
 import "clsx";
 import { n as noop } from "../../chunks/equality.js";
 import { w as writable } from "../../chunks/exports.js";

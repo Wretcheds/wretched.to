@@ -1,194 +1,100 @@
-import "clsx";
-const HYDRATION_START = "[";
-const HYDRATION_END = "]";
-const HYDRATION_ERROR = {};
-const UNINITIALIZED = Symbol();
-function lifecycle_outside_component(name) {
-  {
-    throw new Error(`https://svelte.dev/e/lifecycle_outside_component`);
-  }
-}
-const ATTR_REGEX = /[&"<]/g;
-const CONTENT_REGEX = /[&<]/g;
-function escape_html(value, is_attr) {
-  const str = String(value ?? "");
-  const pattern = is_attr ? ATTR_REGEX : CONTENT_REGEX;
-  pattern.lastIndex = 0;
-  let escaped = "";
-  let last = 0;
-  while (pattern.test(str)) {
-    const i = pattern.lastIndex - 1;
-    const ch = str[i];
-    escaped += str.substring(last, i) + (ch === "&" ? "&amp;" : ch === '"' ? "&quot;" : "&lt;");
-    last = i + 1;
-  }
-  return escaped + str.substring(last);
-}
-function to_class(value, hash, directives) {
-  var classname = value == null ? "" : "" + value;
-  {
-    classname = classname ? classname + " " + hash : hash;
-  }
-  return classname === "" ? null : classname;
-}
-function to_style(value, styles) {
-  return value == null ? null : String(value);
-}
-var current_component = null;
-function getContext(key) {
-  const context_map = get_or_init_context_map();
-  const result = (
-    /** @type {T} */
-    context_map.get(key)
-  );
-  return result;
-}
-function setContext(key, context) {
-  get_or_init_context_map().set(key, context);
-  return context;
-}
-function get_or_init_context_map(name) {
-  if (current_component === null) {
-    lifecycle_outside_component();
-  }
-  return current_component.c ??= new Map(get_parent_context(current_component) || void 0);
-}
-function push(fn) {
-  current_component = { p: current_component, c: null, d: null };
-}
-function pop() {
-  var component = (
-    /** @type {Component} */
-    current_component
-  );
-  var ondestroy = component.d;
-  if (ondestroy) {
-    on_destroy.push(...ondestroy);
-  }
-  current_component = component.p;
-}
-function get_parent_context(component_context) {
-  let parent = component_context.p;
-  while (parent !== null) {
-    const context_map = parent.c;
-    if (context_map !== null) {
-      return context_map;
-    }
-    parent = parent.p;
-  }
-  return null;
-}
-const BLOCK_OPEN = `<!--${HYDRATION_START}-->`;
-const BLOCK_CLOSE = `<!--${HYDRATION_END}-->`;
-class HeadPayload {
-  /** @type {Set<{ hash: string; code: string }>} */
-  css = /* @__PURE__ */ new Set();
-  out = "";
-  uid = () => "";
-  title = "";
-  constructor(css = /* @__PURE__ */ new Set(), out = "", title = "", uid = () => "") {
-    this.css = css;
-    this.out = out;
-    this.title = title;
-    this.uid = uid;
-  }
-}
-class Payload {
-  /** @type {Set<{ hash: string; code: string }>} */
-  css = /* @__PURE__ */ new Set();
-  out = "";
-  uid = () => "";
-  select_value = void 0;
-  head = new HeadPayload();
-  constructor(id_prefix = "") {
-    this.uid = props_id_generator(id_prefix);
-    this.head.uid = this.uid;
-  }
-}
-function copy_payload({ out, css, head, uid }) {
-  const payload = new Payload();
-  payload.out = out;
-  payload.css = new Set(css);
-  payload.uid = uid;
-  payload.head = new HeadPayload();
-  payload.head.out = head.out;
-  payload.head.css = new Set(head.css);
-  payload.head.title = head.title;
-  payload.head.uid = head.uid;
-  return payload;
-}
-function assign_payload(p1, p2) {
-  p1.out = p2.out;
-  p1.css = p2.css;
-  p1.head = p2.head;
-  p1.uid = p2.uid;
-}
-function props_id_generator(prefix) {
-  let uid = 1;
-  return () => `${prefix}s${uid++}`;
-}
-let on_destroy = [];
-function render(component, options = {}) {
-  const payload = new Payload(options.idPrefix ? options.idPrefix + "-" : "");
-  const prev_on_destroy = on_destroy;
-  on_destroy = [];
-  payload.out += BLOCK_OPEN;
-  if (options.context) {
-    push();
-    current_component.c = options.context;
-  }
-  component(payload, options.props ?? {}, {}, {});
-  if (options.context) {
-    pop();
-  }
-  payload.out += BLOCK_CLOSE;
-  for (const cleanup of on_destroy) cleanup();
-  on_destroy = prev_on_destroy;
-  let head = payload.head.out + payload.head.title;
-  for (const { hash, code } of payload.css) {
-    head += `<style id="${hash}">${code}</style>`;
-  }
-  return {
-    head,
-    html: payload.out,
-    body: payload.out
-  };
-}
-function stringify(value) {
-  return typeof value === "string" ? value : value == null ? "" : value + "";
-}
-function attr_class(value, hash, directives) {
-  var result = to_class(value, hash);
-  return result ? ` class="${escape_html(result, true)}"` : "";
-}
-function attr_style(value, directives) {
-  var result = to_style(value);
-  return result ? ` style="${escape_html(result, true)}"` : "";
-}
-function bind_props(props_parent, props_now) {
-  for (const key in props_now) {
-    const initial_value = props_parent[key];
-    const value = props_now[key];
-    if (initial_value === void 0 && value !== void 0 && Object.getOwnPropertyDescriptor(props_parent, key)?.set) {
-      props_parent[key] = value;
+class HttpError {
+  /**
+   * @param {number} status
+   * @param {{message: string} extends App.Error ? (App.Error | string | undefined) : App.Error} body
+   */
+  constructor(status, body) {
+    this.status = status;
+    if (typeof body === "string") {
+      this.body = { message: body };
+    } else if (body) {
+      this.body = body;
+    } else {
+      this.body = { message: `Error: ${status}` };
     }
   }
+  toString() {
+    return JSON.stringify(this.body);
+  }
+}
+class Redirect {
+  /**
+   * @param {300 | 301 | 302 | 303 | 304 | 305 | 306 | 307 | 308} status
+   * @param {string} location
+   */
+  constructor(status, location) {
+    this.status = status;
+    this.location = location;
+  }
+}
+class SvelteKitError extends Error {
+  /**
+   * @param {number} status
+   * @param {string} text
+   * @param {string} message
+   */
+  constructor(status, text2, message) {
+    super(message);
+    this.status = status;
+    this.text = text2;
+  }
+}
+class ActionFailure {
+  /**
+   * @param {number} status
+   * @param {T} data
+   */
+  constructor(status, data) {
+    this.status = status;
+    this.data = data;
+  }
+}
+function redirect(status, location) {
+  if (isNaN(status) || status < 300 || status > 308) {
+    throw new Error("Invalid status code");
+  }
+  throw new Redirect(
+    // @ts-ignore
+    status,
+    location.toString()
+  );
+}
+function json(data, init) {
+  const body = JSON.stringify(data);
+  const headers = new Headers(init?.headers);
+  if (!headers.has("content-length")) {
+    headers.set("content-length", encoder.encode(body).byteLength.toString());
+  }
+  if (!headers.has("content-type")) {
+    headers.set("content-type", "application/json");
+  }
+  return new Response(body, {
+    ...init,
+    headers
+  });
+}
+const encoder = new TextEncoder();
+function text(body, init) {
+  const headers = new Headers(init?.headers);
+  if (!headers.has("content-length")) {
+    const encoded = encoder.encode(body);
+    headers.set("content-length", encoded.byteLength.toString());
+    return new Response(encoded, {
+      ...init,
+      headers
+    });
+  }
+  return new Response(body, {
+    ...init,
+    headers
+  });
 }
 export {
-  HYDRATION_ERROR as H,
-  UNINITIALIZED as U,
-  HYDRATION_START as a,
-  HYDRATION_END as b,
-  pop as c,
-  attr_style as d,
-  escape_html as e,
-  stringify as f,
-  getContext as g,
-  attr_class as h,
-  bind_props as i,
-  copy_payload as j,
-  assign_payload as k,
-  push as p,
-  render as r,
-  setContext as s
+  ActionFailure as A,
+  HttpError as H,
+  Redirect as R,
+  SvelteKitError as S,
+  json as j,
+  redirect as r,
+  text as t
 };
