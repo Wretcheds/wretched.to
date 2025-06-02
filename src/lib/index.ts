@@ -68,9 +68,8 @@ export const projects = {
 } as const satisfies Record<string, ProjectData>
 
 export const redirects = {
-	// "Innovation Archive": {
-	// 	name: "Innovation Archive",
-	// 	description: "In January of this year, I was reading over Innovation Security's group wall and wished there were an easy way to scroll back to the very beginning of the group wall history. I researched the Roblox groups documentation and found it is possible to fetch the group wall comments from oldest to newest. From here, the Innovation Archive was born.",
-	// 	links: { generic: "https://InnovationArchive.com" }
-	// }
-} as const satisfies Record<string, ProjectData>
+	"X": {
+		path: "/x",
+		link: "https://x.com/IxWretched"
+	}
+} as const satisfies Record<string, RedirectsData>
