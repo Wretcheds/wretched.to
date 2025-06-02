@@ -2,12 +2,6 @@
 	import { onMount } from "svelte"
 	import { blink, sleep } from "$lib"
 	let { canContinue = $bindable(false) } = $props()
-
-	// 1. build the text "welcome home..." from left to right
-	// 2. delete it from outward to center
-	// 3. change to "click to continue..."
-	// 4. continually blink until the user interacts
-	// 5. play audio from interaction (required as per browser safety limitations)
 	let currentText = $state<string>("")
 
 	const firstText = Array.from("welcome home...")

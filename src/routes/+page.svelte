@@ -33,7 +33,7 @@
 			document.body.onkeydown = null
 			interacted = true
 
-			backgroundMusic.src = "spacecoast.ogg"
+			backgroundMusic.src = "/media/autumnrust.mp3"
 			await backgroundMusic?.play();
 
 			// 5% odds
@@ -48,15 +48,15 @@
 	})
 </script>
 
-<svelte:window onfocus={() => (document.title = "wretched's home")} onblur={() => (document.title = "\u200E")} />
+<svelte:window onfocus={() => (document.title = "wretcheds home")} onblur={() => (document.title = "\u200E")} />
 <!-- <svelte:body oncontextmenu={(e) => e.preventDefault()} onkeyup={(e) => e.preventDefault()} onkeydown={(e) => e.preventDefault()} /> -->
 
-<audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src="spacecoast.ogg"></audio>
+<audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
 <Backdrop>
 	<DarkReaderWarning />
 	{#if !interacted}
 		<Welcome>
-			<span out:disappear class="text-7xl text-white font-sans h-24 leading-snug">wretched</span>
+			<span out:disappear class="text-7xl text-white font-sans h-24 leading-snug">wretcheds</span>
 
 			<WelcomeHome bind:canContinue />
 		</Welcome>

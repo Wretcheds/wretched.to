@@ -13,7 +13,7 @@
 	:global(*) {
 		user-select: none;
 		cursor:
-			url(cursor.png) 16 16,
+			url(/media/cursor.png) 16 16,
 			auto !important;
 	}
 </style>

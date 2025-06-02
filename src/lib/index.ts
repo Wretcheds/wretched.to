@@ -43,7 +43,7 @@ export function blink(node: HTMLElement, params?: { dont_animate?: boolean }) {
 		duration: 500,
 		easing: linear,
 		css: (t: number) => {
-			const blinkState = Math.sin(t * 40) // seems like a good balance
+			const blinkState = Math.sin(t * 40)
 			return params?.dont_animate ? "" : `opacity: ${blinkState}; animate: unset`
 		}
 	}
@@ -62,8 +62,8 @@ export function deblink(node: HTMLElement, params: { delay: number, duration: nu
 export const projects = {
 	"Innovation Archive": {
 		name: "Innovation Archive",
-		description: "In January of this year, I was reading over Innovation Security's group wall and wished there were an easy way to scroll back to the very beginning of the group wall history. I researched the Roblox groups documentation and found it is possible to fetch the group wall comments from oldest to newest. From here, the Innovation Archive was born.",
-		links: { generic: "https://InnovationArchive.com" }
+		description: "In January of this year, I was reading over Innovation Security's group wall out of boredom and wished there were an easy way to scroll back to the beginning of the group wall history. I researched the Roblox groups documentation, and discovered that you can fetch group wall comments from oldest to newest, thus the Innovation Archive was born. As of the recent announcement of Roblox transitioning group walls to forums, I will be updating the archive regularly in case they decide not to transfer wall comments over to forums.",
+		links: { generic: "https://innovationarchive.wretched.to" }
 	}
 } as const satisfies Record<string, ProjectData>
 
