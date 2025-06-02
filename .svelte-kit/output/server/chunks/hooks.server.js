@@ -2,7 +2,7 @@ import { r as redirect } from "./index.js";
 const redirects = {
   "YouTube": {
     path: "/youtube",
-    link: "https://x.com/IxWretched"
+    link: "https://www.youtube.com/channel/UCyJ1fpLNDy9Y6bC9hYOnjqg"
   },
   "X": {
     path: "/x",
