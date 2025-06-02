@@ -10,6 +10,11 @@ export type ProjectData = {
 	}
 }
 
+export type RedirectsData = {
+	path: string,
+	link: string
+}
+
 export const sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
 
 export function explode(node: HTMLElement) {
@@ -55,6 +60,14 @@ export function deblink(node: HTMLElement, params: { delay: number, duration: nu
 }
 
 export const projects = {
+	// "Innovation Archive": {
+	// 	name: "Innovation Archive",
+	// 	description: "In January of this year, I was reading over Innovation Security's group wall and wished there were an easy way to scroll back to the very beginning of the group wall history. I researched the Roblox groups documentation and found it is possible to fetch the group wall comments from oldest to newest. From here, the Innovation Archive was born.",
+	// 	links: { generic: "https://InnovationArchive.com" }
+	// }
+} as const satisfies Record<string, ProjectData>
+
+export const redirects = {
 	// "Innovation Archive": {
 	// 	name: "Innovation Archive",
 	// 	description: "In January of this year, I was reading over Innovation Security's group wall and wished there were an easy way to scroll back to the very beginning of the group wall history. I researched the Roblox groups documentation and found it is possible to fetch the group wall comments from oldest to newest. From here, the Innovation Archive was born.",
