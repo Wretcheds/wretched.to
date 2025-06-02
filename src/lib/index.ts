@@ -68,6 +68,10 @@ export const projects = {
 } as const satisfies Record<string, ProjectData>
 
 export const redirects = {
+	"YouTube": {
+		path: "/youtube",
+		link: "https://x.com/IxWretched"
+	},
 	"X": {
 		path: "/x",
 		link: "https://x.com/IxWretched"

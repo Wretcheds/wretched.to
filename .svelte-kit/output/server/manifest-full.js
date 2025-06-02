@@ -10,7 +10,7 @@ return {
 	assets: new Set(["background.png","cursor.png","spacecoast.ogg"]),
 	mimeTypes: {".png":"image/png",".ogg":"audio/ogg"},
 	_: {
-		client: {start:"_app/immutable/entry/start.CSN_Quxj.js",app:"_app/immutable/entry/app.BGSu9q1j.js",imports:["_app/immutable/entry/start.CSN_Quxj.js","_app/immutable/chunks/BGHV3_NS.js","_app/immutable/chunks/D0Zul-X_.js","_app/immutable/chunks/QL6mzB6Z.js","_app/immutable/entry/app.BGSu9q1j.js","_app/immutable/chunks/D0Zul-X_.js","_app/immutable/chunks/BR_Ix83V.js","_app/immutable/chunks/DK3VxfBc.js","_app/immutable/chunks/QL6mzB6Z.js","_app/immutable/chunks/agqt05zr.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
+		client: {start:"_app/immutable/entry/start.DPg2O6hZ.js",app:"_app/immutable/entry/app.BufuefX8.js",imports:["_app/immutable/entry/start.DPg2O6hZ.js","_app/immutable/chunks/BSrVyJVY.js","_app/immutable/chunks/D0Zul-X_.js","_app/immutable/chunks/QL6mzB6Z.js","_app/immutable/entry/app.BufuefX8.js","_app/immutable/chunks/D0Zul-X_.js","_app/immutable/chunks/BR_Ix83V.js","_app/immutable/chunks/DK3VxfBc.js","_app/immutable/chunks/QL6mzB6Z.js","_app/immutable/chunks/agqt05zr.js"],stylesheets:[],fonts:[],uses_env_dynamic_public:false},
 		nodes: [
 			__memo(() => import('./nodes/0.js')),
 			__memo(() => import('./nodes/1.js')),
