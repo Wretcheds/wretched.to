@@ -64,10 +64,10 @@
 		{#if !projectState.viewProjects}
 			<Socials>
 				<Button animate={true} onclick={() => {
-					window.open("https://youtube.com/@Wretchedjungle");
+					window.open("/youtube");
 				}}>youtube</Button>
 				<Button animate={true} onclick={() => {
-					window.open("https://x.com/IxWretched");
+					window.open("/x");
 				}}>x</Button>
 				<Button animate={true} onclick={() => {
 					window.location.href = "mailto:contact@wretched.to"
