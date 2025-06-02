@@ -1,6 +1,0 @@
-{
-	"/": [],
-	"/favicon.png": [
-		"src/routes/favicon.png/+server.ts"
-	]
-}
