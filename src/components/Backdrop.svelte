@@ -1,7 +1,7 @@
 <script lang="ts">
 	let { children } = $props();
-	let blur = '20px';
-	let tint = 'rgba(0, 0, 0, 0.5)';
+	let blur = '10px';
+	let tint = 'rgba(0, 0, 0, 0.8)';
 </script>
 
 <div class="fixed top-0 left-0 h-full w-full bg-[url('/media/4.png')] bg-cover bg-center"></div>
