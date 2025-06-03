@@ -15,7 +15,9 @@
 		<button out:blink|global class="text-white text-right" onclick={() => (currentlyViewing = undefined as unknown as ProjectData)}>back</button>
 	</div>
 
-	<span class="text-white justify-normal">{currentlyViewing.description}</span>
+	<span class="text-white justify-normal">
+	{@html currentlyViewing.description.replace(/\n/g, '<br>')}
+	</span>
 	<br />
 	<br />
 	<a class="text-white" target="_blank" href={currentlyViewing.links.generic}>link</a>

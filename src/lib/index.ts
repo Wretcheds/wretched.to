@@ -62,7 +62,7 @@ export function deblink(node: HTMLElement, params: { delay: number, duration: nu
 export const projects = {
 	"Innovation Archive": {
 		name: "Innovation Archive",
-		description: "In January of this year, I was reading over Innovation Security's group wall out of boredom and wished there were an easy way to scroll back to the beginning of the group wall history. I researched the Roblox groups documentation, and discovered that you can fetch group wall comments from oldest to newest, thus the Innovation Archive was born. As of the recent announcement of Roblox transitioning group walls to forums, I will be updating the archive regularly in case they decide not to transfer wall comments over to forums.",
+		description: "In January of this year, I was reading Innovation Security's group wall out of boredom, and wished there were an easy way to scroll back to the beginning of the group wall history. Upon researching the documentation for groups, I discovered you can just fetch group wall comments from oldest to newest, Approximately a week following this, the Innovation Archive was born, and finally as of recently I have created a public place to store it.\n\nAs of the latest announcement of the transitioning from group walls to forums, I will be regularly updating this archive in case group wall comments are lost in time.",
 		links: { generic: "https://innovationarchive.io" }
 	}
 } as const satisfies Record<string, ProjectData>
