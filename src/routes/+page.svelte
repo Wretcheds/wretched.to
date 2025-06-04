@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Backdrop from "../components/Backdrop.svelte"
 	import BirthdayClock from "../components/BirthdayClock.svelte"
-	import Flag from "../components/Flag.svelte"
 	import Button from "../components/Button.svelte"
 	import DarkReaderWarning from "../components/DarkReaderWarning.svelte"
 	import Pause from "../components/Pause.svelte"
@@ -33,12 +32,9 @@
 			document.body.onkeydown = null
 			interacted = true
 
-			backgroundMusic.src = "/media/autumnrust.mp3"
-			await backgroundMusic?.play();
-
 			// 5% odds
-			// if (Math.random() > 0.95 && backgroundMusic) backgroundMusic.src = "mrkillmyself.mp3"
-			// await backgroundMusic?.play()
+			if (Math.random() > 0.95 && backgroundMusic) backgroundMusic.src = "mrkillmyself.mp3"
+			await backgroundMusic?.play()
 		}
 
 		if (backgroundMusic && canContinue) {
@@ -48,10 +44,9 @@
 	})
 </script>
 
-<svelte:window onfocus={() => (document.title = "wretcheds home")} onblur={() => (document.title = "\u200E")} />
-<!-- <svelte:body oncontextmenu={(e) => e.preventDefault()} onkeyup={(e) => e.preventDefault()} onkeydown={(e) => e.preventDefault()} /> -->
+<svelte:window onfocus={() => (document.title = "wretcheds")} onblur={() => (document.title = "\u200E")} />
 
-<audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
+<audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src="/media/autumnrust.mp3"></audio>
 <Backdrop>
 	<DarkReaderWarning />
 	{#if !interacted}
@@ -63,19 +58,9 @@
 	{:else}
 		{#if !projectState.viewProjects}
 			<Socials>
-				<Button animate={true} onclick={() => {
-					window.open("/youtube");
-				}}>youtube</Button>
-				<Button animate={true} onclick={() => {
-					window.open("/x");
-				}}>x</Button>
-				<Button animate={true} onclick={() => {
-					window.location.href = "mailto:contact@wretched.to"
-				}}>contact</Button>
-				<Button animate={true} onclick={() => {
-					projectState.viewProjects = true
-				}}>projects</Button>
-				<!-- <Button animate={true} onclick={() => (projectState.viewProjects = true)}>projects</Button> /> -->
+				<Button onclick={() => window.open("/youtube")}>youtube</Button>
+				<Button onclick={() => window.open("/x")}>x</Button>
+				<Button animate={true} onclick={() => (projectState.viewProjects = true)}>projects</Button>
 			</Socials>
 		{:else if !projectState.currentlyViewing}
 			<Projects bind:viewProjects={projectState.viewProjects}>
@@ -87,7 +72,6 @@
 			<ViewProject bind:currentlyViewing={projectState.currentlyViewing} />
 		{/if}
 		<BirthdayClock />
-		<Flag />
 		<Volume bind:musicState />
 		<Pause ref={backgroundMusic} bind:musicState />
 	{/if}
