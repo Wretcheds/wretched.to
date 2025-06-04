@@ -4,7 +4,7 @@
 	let tint = 'rgba(0, 0, 0, 0.8)';
 </script>
 
-<div class="fixed top-0 left-0 h-full w-full bg-[url('/media/4.png')] bg-cover bg-center"></div>
+<div class="fixed top-0 left-0 h-full w-full bg-[url('/media/starry_mountains.png')] bg-cover bg-center"></div>
 
 <div
 	class="fixed top-0 left-0 h-full w-full cursor-[url('/cursor.png')_16_16,_auto] animate-[appear_1s_forwards_1]"
