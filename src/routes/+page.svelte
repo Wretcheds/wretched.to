@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Backdrop from "../components/Backdrop.svelte"
 	import BirthdayClock from "../components/BirthdayClock.svelte"
+	import Flag from "../components/Flag.svelte"
 	import Button from "../components/Button.svelte"
 	import DarkReaderWarning from "../components/DarkReaderWarning.svelte"
 	import Pause from "../components/Pause.svelte"
@@ -71,6 +72,7 @@
 			<ViewProject bind:currentlyViewing={projectState.currentlyViewing} />
 		{/if}
 		<BirthdayClock />
+		<Flag />
 		<Volume bind:musicState />
 		<Pause ref={backgroundMusic} bind:musicState />
 	{/if}

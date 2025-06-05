@@ -22,7 +22,7 @@
 				const now = new Date()
 				year = now.getUTCFullYear()
 
-				let birthday = new Date(Date.UTC(year, 0, 1, 14, 0)) // Jan 1, 11:59 PM AEST = Jan 1, 13:59 UTC
+				let birthday = new Date(Date.UTC(year, 0, 1, 14, 0))
 
 				if (now >= birthday) {
 					year++
