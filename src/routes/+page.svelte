@@ -32,6 +32,7 @@
 			document.body.onkeydown = null
 			interacted = true
 
+			backgroundMusic.src = "/media/autumnrust.mp3"
 			await backgroundMusic?.play()
 		}
 
@@ -44,7 +45,7 @@
 
 <svelte:window onfocus={() => (document.title = "wretcheds")} onblur={() => (document.title = "\u200E")} />
 
-<audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src="/media/autumnrust.mp3"></audio>
+<audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
 <Backdrop>
 	<DarkReaderWarning />
 	{#if !interacted}
