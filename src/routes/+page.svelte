@@ -31,6 +31,8 @@
 			document.body.onclick = null
 			document.body.onkeydown = null
 			interacted = true
+
+			await backgroundMusic?.play()
 		}
 
 		if (backgroundMusic && canContinue) {
