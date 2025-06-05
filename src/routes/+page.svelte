@@ -31,10 +31,6 @@
 			document.body.onclick = null
 			document.body.onkeydown = null
 			interacted = true
-
-			// 5% odds
-			if (Math.random() > 0.95 && backgroundMusic) backgroundMusic.src = "mrkillmyself.mp3"
-			await backgroundMusic?.play()
 		}
 
 		if (backgroundMusic && canContinue) {
