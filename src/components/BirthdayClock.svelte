@@ -26,7 +26,7 @@
 
 				if (now >= birthday) {
 					year++
-					birthday = new Date(Date.UTC(year, 0, 1, 13, 59))
+					birthday = new Date(Date.UTC(year, 0, 1, 14, 0))
 				}
 
 				const timeUntilBirthday = birthday.valueOf() - now.valueOf()
