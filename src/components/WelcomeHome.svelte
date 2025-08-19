@@ -13,10 +13,10 @@
 		.filter((v) => v !== "")
 
 	onMount(async () => {
-		for (const text of textSteps) {
-			currentText = text
-			await sleep((3 / textSteps.length) * 1000) // 3s for the whole sequence
-		}
+		// for (const text of textSteps) {
+		// 	currentText = text
+		// 	await sleep((3 / textSteps.length) * 1000) // 3s for the whole sequence
+		// }
 
 		// step 3 & 4 is done inline
 		currentText = "click to continue..."
