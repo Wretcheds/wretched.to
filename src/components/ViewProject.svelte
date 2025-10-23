@@ -7,7 +7,7 @@
 <div
 	out:explode|global
 	in:deblink|global={{ delay: 700, duration: 500 }}
-	class="relative p-12 border-[#3880ff] bg-black/50 min-w-96 max-w-[50%] -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 border-b"
+	class="relative p-12 border-[#ff8c38] bg-black/50 min-w-96 max-w-[50%] -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 border-b"
 >
 	<div class="grid grid-cols-2 pb-4">
 		<h1 class="text-white text-left">{currentlyViewing.name}</h1>
@@ -28,7 +28,7 @@
 	h1,
 	button {
 		text-shadow:
-			0 0 5px #3880ff,
-			0 0 5px #3880ff;
+			0 0 5px #ff8c38,
+			0 0 5px #ff8c38;
 	}
 </style>
