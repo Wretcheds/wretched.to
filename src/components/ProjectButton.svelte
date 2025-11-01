@@ -14,13 +14,13 @@
 	out:blink|global={{ dont_animate: !mouseOver }}
 	in:deblink|global={{ delay: 700, duration: 500 }}
 	onclick={() => (currentlyViewing = project)}
-	class="px-4 border-b border-[#ff8c38] text-white text-center h-12 hover:bg-[#22222240] bg-[#1113] hover:border-b-[#ffcba0] transition-colors duration-500"
+	class="px-4 border-b border-[#3880ff] text-white text-center h-12 hover:bg-[#22222240] bg-[#1113] hover:border-b-[#a0ccff] transition-colors duration-500"
 >
 	{project.name}
 </button>
 
 <style>
 	button {
-		text-shadow: 0 0 5px #ff8c38;
+		text-shadow: 0 0 5px #3880ff;
 	}
 </style>

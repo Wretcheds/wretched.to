@@ -27,7 +27,7 @@
 <style>
 	button {
 		text-shadow:
-			0 0 5px #ff8c38,
-			0 0 5px #ff8c38;
+			0 0 5px #3880ff,
+			0 0 5px #3880ff;
 	}
 </style>
