@@ -75,5 +75,9 @@ export const redirects = {
 	"X": {
 		path: "/x",
 		link: "https://x.com/IxWretched"
+	},
+	"Discord": {
+		path: "/discord",
+		link: "https://discord.gg/yqxuuS5HFa"
 	}
 } as const satisfies Record<string, RedirectsData>

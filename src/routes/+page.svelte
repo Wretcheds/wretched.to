@@ -60,6 +60,7 @@
 			<Socials>
 				<Button onclick={() => window.open("/youtube")}>youtube</Button>
 				<Button onclick={() => window.open("/x")}>x</Button>
+				<Button onclick={() => window.open("/discord")}>discord</Button>
 				<Button animate={true} onclick={() => (projectState.viewProjects = true)}>projects</Button>
 			</Socials>
 		{:else if !projectState.currentlyViewing}
