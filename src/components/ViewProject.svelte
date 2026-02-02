@@ -18,9 +18,11 @@
 	<span class="text-white justify-normal">
 	{@html currentlyViewing.description.replace(/\n/g, '<br>')}
 	</span>
-	<br />
-	<br />
-	<a class="text-white" target="_blank" href={currentlyViewing.links.generic}>link</a>
+	{#if currentlyViewing.links && currentlyViewing.links.generic}
+		<br />
+		<br />
+		<a class="text-white" target="_blank" href={currentlyViewing.links.generic}>link</a>
+	{/if}
 </div>
 
 <style>

@@ -5,8 +5,8 @@ import { cubicInOut, linear } from 'svelte/easing'
 export type ProjectData = {
 	name: string
 	description: string
-	links: {
-		generic: string
+	links?: {
+		generic?: string
 	}
 }
 
@@ -62,8 +62,12 @@ export function deblink(node: HTMLElement, params: { delay: number, duration: nu
 export const projects = {
 	"Innovation Archive": {
 		name: "Innovation Archive",
-		description: "The Innovation Archive is a website where you can search through the full history of the Innovation Inc, Innovation Security and Innovation Security Elite group walls.",
+		description: "In January 2025, I was browsing Innovation Security's group wall out of boredom and wished there were an easy way to scroll to the very beginning. Upon researching the documentation for Roblox groups, I discovered that you can fetch group wall comments from oldest to newest. Using this I decided to make a script to fetch all group wall comments in the group's history and dump them into a text file. I also thought it would be cool to allow people to be able to search through it themselves, thus the Innovation Archive was born.",
 		links: { generic: "https://innovationarchive.io" }
+	},
+	"mc.wretched.to": {
+		name: "mc.wretched.to",
+		description: "mc.wretched.to is a small Minecraft Java and Bedrock server hosted in my very own bedroom that I made for fun. Supported versions stretch from Java 1.15 to the latest version (though the latest version of Java is highly recommended), as well as Bedrock edition."
 	}
 } as const satisfies Record<string, ProjectData>
 
