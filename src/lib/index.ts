@@ -67,7 +67,7 @@ export const projects = {
 	},
 	"mc.wretched.to": {
 		name: "mc.wretched.to",
-		description: "mc.wretched.to is a small Minecraft Java and Bedrock server hosted in my very own bedroom that I made for fun. Supported versions stretch from Java 1.15 to the latest version (though the latest version of Java is highly recommended), as well as Bedrock edition."
+		description: "mc.wretched.to is a small Minecraft Java and Bedrock server running on Purpur hosted in my very own bedroom that I made for fun. It uses the AMP Instance Manager for easy server configuration locally. Supported versions stretch from Java 1.15 to the latest version (though the latest version of Java is highly recommended), as well as Bedrock edition."
 	}
 } as const satisfies Record<string, ProjectData>
 
