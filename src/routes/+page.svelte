@@ -44,7 +44,7 @@
 	})
 </script>
 
-<svelte:window onfocus={() => (document.title = "wretcheds")} onblur={() => (document.title = "\u200E")} />
+<svelte:window onfocus={() => (document.title = "wretched's home")} onblur={() => (document.title = "\u200E")} />
 
 <audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
 <Backdrop>
