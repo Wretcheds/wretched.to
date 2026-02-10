@@ -62,7 +62,7 @@ export function deblink(node: HTMLElement, params: { delay: number, duration: nu
 export const projects = {
 	"innovation archive": {
 		name: "innovation archive",
-		description: "In January 2025, I was browsing Innovation Security's group wall out of boredom and wished there were an easy way to scroll to the very beginning. After researching the documentation for Roblox groups, I discovered that you can fetch group wall comments from oldest to newest. Using this I decided to make a script to fetch all group wall comments in the group's history and dump them into a text file. I also thought it would be cool to allow people to be able to search through it themselves, thus the Innovation Archive was born.",
+		description: "In January 2025, I was browsing <a href='https://www.roblox.com/groups/901313/Innovation-Security' target='_blank'><u>Innovation Security's</u></a> group wall out of boredom and wished there were an easy way to scroll to the very beginning. After researching the documentation for Roblox groups, I discovered that you can fetch group wall comments from oldest to newest. Using this I decided to make a script to fetch all group wall comments in the group's history and dump them into a text file. I also thought it would be cool to allow people to be able to search through it themselves, thus the Innovation Archive was born.",
 		links: { generic: "https://innovationarchive.io" }
 	},
 	"mc.wretched.to": {

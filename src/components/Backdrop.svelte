@@ -18,9 +18,9 @@
 				document.getElementById("backdrop").style.backgroundImage = "url('/media/1.png')";
 			} else if (hour >= 10 && hour < 18) {
 				document.getElementById("backdrop").style.backgroundImage = "url('/media/2.png')";
-			} else if (hour >= 18 && hour < 22) {
+			} else if (hour >= 18 && hour < 20) {
 				document.getElementById("backdrop").style.backgroundImage = "url('/media/3.png')";
-			} else if (hour >= 22 || hour < 6) {
+			} else if (hour >= 20 || hour < 6) {
 				document.getElementById("backdrop").style.backgroundImage = "url('/media/4.png')";
 			};
 
@@ -32,9 +32,9 @@
 					document.getElementById("backdrop").style.backgroundImage = "url('/media/1.png')";
 				} else if (hour >= 10 && hour < 18) {
 					document.getElementById("backdrop").style.backgroundImage = "url('/media/2.png')";
-				} else if (hour >= 18 && hour < 22) {
+				} else if (hour >= 18 && hour < 20) {
 					document.getElementById("backdrop").style.backgroundImage = "url('/media/3.png')";
-				} else if (hour >= 22 || hour < 6) {
+				} else if (hour >= 20 || hour < 6) {
 					document.getElementById("backdrop").style.backgroundImage = "url('/media/4.png')";
 				};
 			}, 1000);
