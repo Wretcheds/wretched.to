@@ -16,4 +16,4 @@
   }
 </style>
 
-<iframe src="/dvd/dvd.html"></iframe>
+<iframe src="/dvd/index.html"></iframe>
