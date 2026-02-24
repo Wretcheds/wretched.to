@@ -1,80 +1,63 @@
-<script lang="ts">
-	import Backdrop from "../components/Backdrop.svelte"
-	import BirthdayClock from "../components/BirthdayClock.svelte"
-	import Flag from "../components/Flag.svelte"
-	import Button from "../components/Button.svelte"
-	import DarkReaderWarning from "../components/DarkReaderWarning.svelte"
-	import Pause from "../components/Pause.svelte"
-	import Socials from "../components/Socials.svelte"
-	import Volume from "../components/Volume.svelte"
-	import Welcome from "../components/Welcome.svelte"
-	import WelcomeHome from "../components/WelcomeHome.svelte"
-	import { disappear, projects } from "$lib"
-	import Projects from "../components/Projects.svelte"
-	import ViewProject from "../components/ViewProject.svelte"
-	import ProjectButton from "../components/ProjectButton.svelte"
+<script>
+  export const ssr = false;
+  export const prerender = false;
 
-	let canContinue = $state(false)
-	let interacted = $state(false)
-	let projectState = $state({
-		currentlyViewing: undefined,
-		viewProjects: false,
-	})
+  import { onMount } from "svelte";
 
-	let backgroundMusic = $state<HTMLAudioElement>()
-	let musicState = $state({
-		volume: 0.1,
-		paused: false,
-	})
+  let canvas;
+  let stage;
 
-	$effect(() => {
-		async function resume() {
-			document.body.onclick = null
-			document.body.onkeydown = null
-			interacted = true
+  function init() {
+    canvas = document.getElementById("canvas");
 
-			backgroundMusic.src = "/media/autumnrust.mp3"
-			await backgroundMusic?.play()
-		}
+    if (!canvas) return;
 
-		if (backgroundMusic && canContinue) {
-			document.body.onkeydown = resume
-			document.body.onclick = resume
-		}
-	})
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const exportRoot = new lib.dvdSim();
+    stage = new createjs.Stage(canvas);
+    stage.addChild(exportRoot);
+    stage.update();
+
+    createjs.Ticker.setFPS(lib.properties.fps);
+    createjs.Ticker.addEventListener("tick", stage);
+  }
+
+  onMount(() => {
+    init();
+  });
+
+  window.addEventListener("resize", () => {
+    if (!canvas || !stage) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    stage.update();
+  });
 </script>
 
-<svelte:window onfocus={() => (document.title = "wretched's home")} onblur={() => (document.title = "\u200E")} />
+<div id="LayoutFlash">
+  <canvas id="canvas"></canvas>
+</div>
 
-<audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
-<Backdrop>
-	<DarkReaderWarning />
-	{#if !interacted}
-		<Welcome>
-			<span out:disappear class="text-7xl text-white font-sans h-24 leading-snug">wretcheds</span>
+<style>
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
 
-			<WelcomeHome bind:canContinue />
-		</Welcome>
-	{:else}
-		{#if !projectState.viewProjects}
-			<Socials>
-				<Button onclick={() => window.open("/youtube")}>youtube</Button>
-				<Button onclick={() => window.open("/x")}>x</Button>
-				<Button onclick={() => window.open("/discord")}>discord</Button>
-				<Button animate={true} onclick={() => (projectState.viewProjects = true)}>projects</Button>
-			</Socials>
-		{:else if !projectState.currentlyViewing}
-			<Projects bind:viewProjects={projectState.viewProjects}>
-				{#each Object.entries(projects) as [id, project]}
-					<ProjectButton {project} bind:currentlyViewing={projectState.currentlyViewing} />
-				{/each}
-			</Projects>
-		{:else}
-			<ViewProject bind:currentlyViewing={projectState.currentlyViewing} />
-		{/if}
-		<BirthdayClock />
-		<Flag />
-		<Volume bind:musicState />
-		<Pause ref={backgroundMusic} bind:musicState />
-	{/if}
-</Backdrop>
+  #LayoutFlash {
+    position: absolute;
+    inset: 0;
+  }
+
+  #canvas {
+    width: 100%;
+    height: 100%;
+    background: black;
+  }
+</style>
