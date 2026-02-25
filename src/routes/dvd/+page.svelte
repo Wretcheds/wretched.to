@@ -16,4 +16,6 @@
   }
 </style>
 
+<audio src="/media/lakeyinspired.mp3"></audio>
+
 <iframe src="/dvd/index.html"></iframe>
