@@ -62,13 +62,8 @@ export function deblink(node: HTMLElement, params: { delay: number, duration: nu
 export const projects = {
 	"innovation archive": {
 		name: "innovation archive",
-		description: "In January 2025, I was browsing <a href='https://www.roblox.com/groups/901313/Innovation-Security' target='_blank'><u>Innovation Security's</u></a> group wall out of boredom and wished there were an easy way to scroll to the very beginning. After researching the documentation for Roblox groups, I discovered that you can fetch group wall comments from oldest to newest. Using this I decided to make a script to fetch all group wall comments in the group's history and dump them into a text file. I also thought it would be cool to allow people to be able to search through it themselves, thus the Innovation Archive was born.",
-		links: { generic: "https://innovationarchive.io" }
-	},
-	"mc.wretched.to": {
-		name: "mc.wretched.to",
-		description: "From time to time I like to host Minecraft servers. mc.wretched.to is a small server hosted from my very own bedroom. It is available on both Java 1.15+ with the base version being 1.21.10 (later versions of Java are highly recommended), as well as Bedrock edition.",
-		links: { generic: "https://mc.wretched.to" }
+		description: "The Innovation Archive is a very basic search engine website which provides you with an archive of the entire histories of the Roblox groups Innovation Inc, Innovation Security, and Innovation Security Elite group walls dating up to mid-2025.",
+		links: { generic: "https://innovationarchive.org" }
 	}
 } as const satisfies Record<string, ProjectData>
 
