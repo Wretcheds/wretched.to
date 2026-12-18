@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Backdrop from "../components/Backdrop.svelte"
+	import Banner from "../components/Banner.svelte"
 	import BirthdayClock from "../components/BirthdayClock.svelte"
 	import Flag from "../components/Flag.svelte"
 	import Button from "../components/Button.svelte"
@@ -48,6 +49,7 @@
 
 <audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
 <Backdrop>
+	<Banner />
 	<DarkReaderWarning />
 	{#if !interacted}
 		<Welcome>
