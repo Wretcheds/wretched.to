@@ -6,7 +6,7 @@
 
 <div
 	in:disappear={{ duration_override: 1000, goal: 1 }}
-	class="fixed top-0 left-0 z-50 w-full py-3 px-24 text-center border-[#3880ff]/0 bg-black/50 border-b text-white"
+	class="fixed top-0 left-0 z-50 w-full py-3 px-24 text-center border-[#3880ff] bg-black/50 border-b text-white"
 >
 	{@html banner}
 </div>

@@ -2,7 +2,7 @@
 	import { onMount } from 'svelte';
 	let { children } = $props();
 	let blur = '10px';
-	let tint = 'rgba(0, 0, 0, 0.85)';
+	let tint = 'rgba(0, 0, 0, 0.7)';
 
 	const timeBackdrop = true;
 	const backdrop = "black_space.png";
