@@ -44,15 +44,11 @@
 	});
 </script>
 
-<div id="backdrop" class="fixed top-0 left-0 h-full w-full bg-[url('')] bg-cover bg-center"></div>
+<div id="backdrop" class="fixed -inset-10 bg-cover bg-center" style:filter="blur({blur})"></div>
 
 <div
 	class="fixed top-0 left-0 h-full w-full cursor-[url('/cursor.png')_16_16,_auto] animate-[appear_1s_forwards_1]"
-	style="
-		backdrop-filter: blur({blur});
-		-webkit-backdrop-filter: blur({blur});
-		background-color: {tint};
-	"
+	style:background-color={tint}
 >
 	{@render children?.()}
 </div>

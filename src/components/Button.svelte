@@ -10,7 +10,7 @@
 </script>
 
 <button
-	class="hover:bg-[#22222240] bg-[#1113] hover:border-b-[var(--border-hover-color)] text-white border-b border-solid border-[var(--border-color)] p-[30px] font-[Verdana] no-underline transition-colors duration-500 w-52"
+	class="hover:bg-[#22222240] bg-[#1113] hover:border-b-[var(--border-hover-color)] text-white border-b border-solid border-[var(--border-color)] p-[30px] font-[Verdana] no-underline transition-colors duration-150 w-52"
 	style:--text-color={TextColour}
 	style:--border-color={BorderColour}
 	style:--border-hover-color={BorderHoverColour}

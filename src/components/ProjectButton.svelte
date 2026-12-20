@@ -21,7 +21,7 @@
 	style:--text-colour={TextColour}
 	style:--border-colour={BorderColour}
 	style:--border-hover-colour={BorderHoverColour}
-	class="px-4 border-b text-white text-center h-12 hover:bg-[#22222240] bg-[#1113] transition-colors duration-500"
+	class="px-4 border-b text-white text-center h-12 hover:bg-[#22222240] bg-[#1113] transition-colors duration-150"
 >
 	{project.name}
 </button>

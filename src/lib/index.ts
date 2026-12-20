@@ -67,7 +67,7 @@ export const projects = {
 	},
 	"this website": {
 		name: "this website",
-		description: "What you are currently viewing is an SvelteKit recreation of a website I saw back in around 2021 and thought was really cool.",
+		description: "What you are currently viewing is a SvelteKit recreation of a website I saw back in around 2021 and thought was really sick.",
 		links: { generic: "https://github.com/Wretcheds/wretched.to" }
 	}
 } as const satisfies Record<string, ProjectData>
