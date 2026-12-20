@@ -62,7 +62,12 @@ export function deblink(node: HTMLElement, params: { delay: number, duration: nu
 export const projects = {
 	"innovation archive": {
 		name: "innovation archive",
-		description: "The Innovation Archive is a very basic search engine website which provides you with an archive of the entire histories of the Roblox groups Innovation Inc, Innovation Security, and Innovation Security Elite group walls dating up to mid-2025.",
+		description: "The Innovation Archive is a simple search engine website, hosting an archive of the complete histories of the Innovation Inc, Innovation Security and Innovation Security Elite group walls dating to July 2025.",
+		links: { generic: "https://innovationarchive.org" }
+	},
+	"this website": {
+		name: "this website",
+		description: "What you are currently viewing is an SvelteKit recreation of a website I saw back in around 2021 and thought was really cool.",
 		links: { generic: "https://innovationarchive.org" }
 	}
 } as const satisfies Record<string, ProjectData>

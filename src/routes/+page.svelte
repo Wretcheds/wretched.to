@@ -35,7 +35,7 @@
 			document.body.onkeydown = null
 			interacted = true
 
-			backgroundMusic.src = "/media/KawaiiRazorBlades.mp3"
+			backgroundMusic.src = "/media/JamaalidayJingle.mp3"
 			await backgroundMusic?.play()
 		}
 

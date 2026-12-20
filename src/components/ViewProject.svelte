@@ -2,12 +2,17 @@
 	import { blink, deblink, explode, type ProjectData } from "$lib"
 
 	let { currentlyViewing = $bindable() }: { currentlyViewing: ProjectData } = $props()
+
+	let TextColour = "#FF3838";
+	let BorderColour = "#38FF38";
 </script>
 
 <div
 	out:explode|global
 	in:deblink|global={{ delay: 700, duration: 500 }}
-	class="relative p-12 border-[#3880ff] bg-black/50 min-w-96 max-w-[50%] -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 border-b"
+	style:--text-colour={TextColour}
+	style:--border-colour={BorderColour}
+	class="relative p-12 bg-black/50 min-w-96 max-w-[50%] -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 border-b"
 >
 	<div class="grid grid-cols-2 pb-4">
 		<h1 class="text-white text-left">{currentlyViewing.name}</h1>
@@ -26,11 +31,15 @@
 </div>
 
 <style>
+	div {
+		border-bottom-color: var(--border-colour);
+	}
+
 	a,
 	h1,
 	button {
 		text-shadow:
-			0 0 5px #3880ff,
-			0 0 5px #3880ff;
+			0 0 5px var(--text-colour),
+			0 0 5px var(--text-colour);
 	}
 </style>

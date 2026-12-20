@@ -4,6 +4,10 @@
 	let { project = $bindable(), currentlyViewing = $bindable() }: { project: ProjectData; currentlyViewing?: ProjectData } = $props()
 
 	let mouseOver = $state(false)
+
+	let TextColour = "#FF3838";
+	let BorderColour = "#38FF38";
+	let BorderHoverColour = "#A0FFA0";
 </script>
 
 <button
@@ -14,13 +18,21 @@
 	out:blink|global={{ dont_animate: !mouseOver }}
 	in:deblink|global={{ delay: 700, duration: 500 }}
 	onclick={() => (currentlyViewing = project)}
-	class="px-4 border-b border-[#3880ff] text-white text-center h-12 hover:bg-[#22222240] bg-[#1113] hover:border-b-[#a0ccff] transition-colors duration-500"
+	style:--text-colour={TextColour}
+	style:--border-colour={BorderColour}
+	style:--border-hover-colour={BorderHoverColour}
+	class="px-4 border-b text-white text-center h-12 hover:bg-[#22222240] bg-[#1113] transition-colors duration-500"
 >
 	{project.name}
 </button>
 
 <style>
 	button {
-		text-shadow: 0 0 5px #3880ff;
+		text-shadow: 0 0 5px var(--text-colour);
+		border-bottom-color: var(--border-colour);
+	}
+
+	button:hover {
+		border-bottom-color: var(--border-hover-colour);
 	}
 </style>

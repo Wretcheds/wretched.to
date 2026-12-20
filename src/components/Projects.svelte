@@ -3,6 +3,8 @@
 
 	let { children, viewProjects = $bindable() } = $props()
 	let mouseOver = $state(false)
+
+	let TextColour = "#FF3838";
 </script>
 
 <div
@@ -20,6 +22,7 @@
 		onfocusout={() => (mouseOver = false)}
 		out:blink|global={{ dont_animate: !mouseOver }}
 		in:deblink|global={{ delay: 700, duration: 500 }}
+		style:--text-colour={TextColour}
 		onclick={() => (viewProjects = false)}>back</button
 	>
 </div>
@@ -27,7 +30,7 @@
 <style>
 	button {
 		text-shadow:
-			0 0 5px #3880ff,
-			0 0 5px #3880ff;
+			0 0 5px var(--text-colour),
+			0 0 5px var(--text-colour);
 	}
 </style>
