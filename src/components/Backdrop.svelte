@@ -4,8 +4,8 @@
 	let blur = '10px';
 	let tint = 'rgba(0, 0, 0, 0.7)';
 
-	const timeBackdrop = true;
-	const backdrop = "black_space.png";
+	const timeBackdrop = false;
+	const backdrop = "https://media.discordapp.net/attachments/415799848319582208/1583899751764598884/best-time-to-see-northern-lights-in-kiruna-hero.png?ex=6b281118&is=6b26bf98&hm=a21451823d796725377e1d91763efc5dfe5484f01b79fe8990b2b252b250e84a&format=webp&quality=lossless";
 	const now = new Date();
 	const hour = now.getHours();
 
@@ -39,7 +39,7 @@
 				};
 			}, 1000);
 		} else {
-			document.getElementById("backdrop").style.backgroundImage = "url('/media/" + backdrop + "')";
+			document.getElementById("backdrop").style.backgroundImage = `url("${backdrop}")`;
 		};
 	});
 </script>
