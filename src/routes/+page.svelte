@@ -15,6 +15,7 @@
 	import Projects from "../components/Projects.svelte"
 	import ViewProject from "../components/ViewProject.svelte"
 	import ProjectButton from "../components/ProjectButton.svelte"
+	import HolidayLights from "../components/HolidayLights.svelte"
 
 	let canContinue = $state(false)
 	let interacted = $state(false)
@@ -51,6 +52,7 @@
 <audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
 <Backdrop>
 	<Snow />
+	<HolidayLights />
 	<!-- <Banner /> -->
 	<DarkReaderWarning />
 	{#if !interacted}
