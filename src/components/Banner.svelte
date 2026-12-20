@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { disappear } from "$lib"
 
-	let banner = '<a href="https://www.youtube.com/@Boofa76" target="_blank"><u>Subscribe to Boofa76 on YouTube today!</u></a>'
+	let banner = '<a href="https://www.youtube.com/@Boofa76" target="_blank"><u>Testing!</u></a>'
 </script>
 
 <div
