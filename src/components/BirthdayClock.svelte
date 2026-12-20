@@ -49,7 +49,7 @@
 
 <span
 	in:disappear={{ duration_override: 1000, goal: 0.7 }}
-	class="absolute left-1/2 bottom-24 opacity-70 -translate-x-1/2 -translate-y-1/2 text-white text-4xl font-['Open_Sans']"
+	class="mb-3.5 short:mb-1 opacity-70 whitespace-nowrap text-white text-2xl sm:text-4xl short:text-2xl font-['Open_Sans']"
 >
 	{year - 2007} in {duration}
 </span>

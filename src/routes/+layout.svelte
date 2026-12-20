@@ -12,6 +12,7 @@
 
 	:global(*) {
 		user-select: none;
+		-webkit-tap-highlight-color: transparent;
 		cursor:
 			url(/media/cursor.png) 16 16,
 			auto !important;

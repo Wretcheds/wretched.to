@@ -32,7 +32,10 @@
 		border-bottom-color: var(--border-colour);
 	}
 
-	button:hover {
-		border-bottom-color: var(--border-hover-colour);
+	/* only on devices with a real mouse, so a tap on a phone doesn't leave the border stuck */
+	@media (hover: hover) and (pointer: fine) {
+		button:hover {
+			border-bottom-color: var(--border-hover-colour);
+		}
 	}
 </style>

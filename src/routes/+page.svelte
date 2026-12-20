@@ -55,7 +55,7 @@
 	<DarkReaderWarning />
 	{#if !interacted}
 		<Welcome>
-			<span out:disappear class="text-7xl text-white font-sans h-24 leading-snug">wretcheds</span>
+			<span out:disappear class="text-[3rem] sm:text-[4.5rem] short:text-[3rem] text-white font-sans h-24 leading-snug">wretcheds</span>
 
 			<WelcomeHome bind:canContinue />
 		</Welcome>
@@ -76,9 +76,12 @@
 		{:else}
 			<ViewProject bind:currentlyViewing={projectState.currentlyViewing} />
 		{/if}
-		<BirthdayClock />
-		<Flag />
-		<Volume bind:musicState />
-		<Pause ref={backgroundMusic} bind:musicState />
+		<!-- bottom stack: the clock, flag, volume and pause stay in one column, so they can't overlap at any screen size -->
+		<div class="absolute inset-x-0 bottom-0 flex flex-col items-center pb-4 short:pb-2 pointer-events-none">
+			<BirthdayClock />
+			<Flag />
+			<Volume bind:musicState />
+			<Pause ref={backgroundMusic} bind:musicState />
+		</div>
 	{/if}
 </Backdrop>

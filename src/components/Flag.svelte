@@ -4,8 +4,8 @@
 
 <span
 	in:disappear={{ duration_override: 1000, goal: 0.7 }}
-	class="absolute left-1/2 opacity-70 -translate-x-1/2 -translate-y-1/2 text-white font-['Open_Sans']"
-	style="bottom: 4.5rem; font-size: 1.125rem; line-height: 1.25rem;"
+	class="mb-[30px] short:mb-3 opacity-70 text-white font-['Open_Sans']"
+	style="font-size: 1.125rem; line-height: 1.25rem;"
 >
 	<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" role="img"
 		class="iconify iconify--twemoji" width="1em" height="1em"

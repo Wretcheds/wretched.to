@@ -6,14 +6,13 @@
 
 <input
 	in:disappear|global={{ goal: 0.5 }}
-	onmousemove={(v) => (musicState.volume = Number(v.currentTarget.value) / 100)}
-	onchange={(v) => (musicState.volume = Number(v.currentTarget.value) / 100)}
+	oninput={(v) => (musicState.volume = Number(v.currentTarget.value) / 100)}
 	type="range"
 	step="0.01"
 	min="0"
 	max="100"
 	defaultValue="10"
-	class="opacity-50 absolute bottom-12 left-1/2 -translate-y-1/2 -translate-x-1/2 w-[500px] h-1 bg-white"
+	class="pointer-events-auto mb-2 opacity-50 w-[min(500px,80vw)] h-1 bg-white"
 />
 
 <style>

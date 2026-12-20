@@ -7,7 +7,7 @@
 <button
 	in:disappear|global={{ goal: 0.5 }}
 	onclick={() => (ref.paused ? ref.play() : ref.pause())}
-	class="bg-transparent border-none absolute bottom-1 font-['Press_Start_2P'] text-white opacity-50 left-1/2 -translate-x-1/2 -translate-y-1/2 h-6 text-xs"
+	class="pointer-events-auto bg-transparent border-none px-4 font-['Press_Start_2P'] text-white opacity-50 h-6 text-xs"
 >
 	{#if musicState.paused}
 		PAUSED

@@ -44,6 +44,12 @@
 	});
 </script>
 
+<!--
+	The blur is applied to the background image itself instead of using backdrop-filter on the overlay.
+	backdrop-filter re-blurs the whole screen on every frame that anything above it changes (snow, hover fades),
+	which is what made the buttons lag. A plain filter on an element that never changes is blurred once and cached.
+	-inset-10 pushes the image 40px past each edge so the blur doesn't leave soft dark borders.
+-->
 <div id="backdrop" class="fixed -inset-10 bg-cover bg-center" style:filter="blur({blur})"></div>
 
 <div

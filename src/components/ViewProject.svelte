@@ -12,7 +12,7 @@
 	in:deblink|global={{ delay: 700, duration: 500 }}
 	style:--text-colour={TextColour}
 	style:--border-colour={BorderColour}
-	class="relative p-12 bg-black/50 min-w-96 max-w-[50%] -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 border-b"
+	class="relative bg-black/50 p-6 sm:p-12 short:p-6 w-[calc(100vw-2rem)] sm:w-auto sm:min-w-96 sm:max-w-[70%] lg:max-w-[50%] max-h-[calc(100%-20rem)] short:max-h-[62%] overflow-y-auto -translate-x-1/2 -translate-y-1/2 left-1/2 top-1/2 short:top-[42%] border-b"
 >
 	<div class="grid grid-cols-2 pb-4">
 		<h1 class="text-white text-left">{currentlyViewing.name}</h1>
