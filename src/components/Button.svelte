@@ -4,9 +4,9 @@
 	import { blink } from "$lib"
 	let { animate = false, children, onclick }: { animate?: boolean; children: Snippet; onclick: MouseEventHandler<HTMLButtonElement> } = $props()
 
-	let TextColour = "#FF3838"
-	let BorderColour = "#38FF38"
-	let BorderHoverColour = "#A0FFA0"
+	let TextColour = "#FF3838";
+	let BorderColour = "#38FF38";
+	let BorderHoverColour = "#A0FFA0";
 </script>
 
 <button
