@@ -52,7 +52,6 @@
 <audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
 <Backdrop>
 	<Snow />
-	<HolidayLights />
 	<!-- <Banner /> -->
 	<DarkReaderWarning />
 	{#if !interacted}
