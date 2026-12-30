@@ -3,8 +3,8 @@
 
 	let { currentlyViewing = $bindable() }: { currentlyViewing: ProjectData } = $props()
 
-	let TextColour = "#FF3838";
-	let BorderColour = "#38FF38";
+	let TextColour = "#88BBFF";
+	let BorderColour = "#88BBFF";
 </script>
 
 <div

@@ -4,7 +4,7 @@
 	let { children, viewProjects = $bindable() } = $props()
 	let mouseOver = $state(false)
 
-	let TextColour = "#FF3838";
+	let TextColour = "#88BBFF";
 </script>
 
 <div

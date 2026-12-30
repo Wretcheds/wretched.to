@@ -1,6 +1,5 @@
 <script lang="ts">
 	import Backdrop from "../components/Backdrop.svelte"
-	import Snow from "../components/Snow.svelte"
 	import Banner from "../components/Banner.svelte"
 	import BirthdayClock from "../components/BirthdayClock.svelte"
 	import Flag from "../components/Flag.svelte"
@@ -15,7 +14,6 @@
 	import Projects from "../components/Projects.svelte"
 	import ViewProject from "../components/ViewProject.svelte"
 	import ProjectButton from "../components/ProjectButton.svelte"
-	import HolidayLights from "../components/HolidayLights.svelte"
 
 	let canContinue = $state(false)
 	let interacted = $state(false)
@@ -36,7 +34,7 @@
 			document.body.onkeydown = null
 			interacted = true
 
-			backgroundMusic.src = "/media/JamaalidayJingle.mp3"
+			backgroundMusic.src = "/media/autumnrust.mp3"
 			await backgroundMusic?.play()
 		}
 
@@ -51,8 +49,6 @@
 
 <audio bind:this={backgroundMusic} bind:paused={musicState.paused} bind:volume={musicState.volume} src=""></audio>
 <Backdrop>
-	<Snow />
-	<!-- <Banner /> -->
 	<DarkReaderWarning />
 	{#if !interacted}
 		<Welcome>

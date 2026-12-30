@@ -5,9 +5,9 @@
 
 	let mouseOver = $state(false)
 
-	let TextColour = "#FF3838";
-	let BorderColour = "#38FF38";
-	let BorderHoverColour = "#A0FFA0";
+	let TextColour = "#88BBFF";
+	let BorderColour = "#88BBFF";
+	let BorderHoverColour = "#DFEDFF";
 </script>
 
 <button
